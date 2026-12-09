@@ -20,7 +20,7 @@ interface TopNavProps {
 const homeNavItems: NavItem[] = [
   { name: "Home", href: "/" },
   { name: "ADK Agents", href: "/#agents" },
-  { name: "Gemini Stack", href: "/#stack" },
+  { name: "Tech Stack", href: "/#stack" },
   { name: "About Us", href: "/#about" },
   { name: "AI Studio", href: "/chat" },
 ];
@@ -91,6 +91,36 @@ export default function TopNav({ view = "home" }: TopNavProps) {
             ? "Admin"
             : hashTab ?? "Home";
 
+  // Scroll-spy: highlight the nav item for the section currently on screen (landing page only)
+  useEffect(() => {
+    if (pathname !== "/" || view !== "home") return;
+    const sections: [string, string][] = [
+      ["agents", "ADK Agents"],
+      ["stack", "Tech Stack"],
+      ["about", "About Us"],
+    ];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const probe = window.innerHeight * 0.4;
+      let current = "Home";
+      for (const [id, name] of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= probe) current = name;
+      }
+      setHashTab((prev) => (prev === current ? prev : current));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    frame = requestAnimationFrame(update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname, view]);
+
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
@@ -129,7 +159,7 @@ export default function TopNav({ view = "home" }: TopNavProps) {
 
   return (
     <div
-      className="fixed top-3 md:top-5 inset-x-0 z-50 flex justify-center px-3 md:px-6 pointer-events-none"
+      className="nav-in fixed top-3 md:top-5 inset-x-0 z-50 flex justify-center px-3 md:px-6 pointer-events-none"
       style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
       <nav

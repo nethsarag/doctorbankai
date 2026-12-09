@@ -113,6 +113,16 @@ html.lenis body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  /* Endless decorative loops are switched off entirely instead of flickering */
+  .marquee-track,
+  .spin-slow,
+  .animate-gradient,
+  .shine-sweep::after,
+  .nav-in,
+  .soft-pulse,
+  .bg-grid-drift {
+    animation: none !important;
+  }
 }
 
 /* ---- Material 3 & Gemini Sparkle Utilities ---- */
@@ -148,4 +158,97 @@ html.lenis body {
   background-color: var(--surface-container-high);
   border: 1px solid var(--outline);
   border-radius: 1.75rem;
+}
+
+
+/* ---- Landing page motion utilities ---- */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.animate-gradient.gemini-gradient-text {
+  background-size: 220% auto !important;
+  animation: gradient-shift 6s ease-in-out infinite alternate;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 46s linear infinite;
+}
+.marquee-track.reverse {
+  animation-name: marquee-right;
+  animation-duration: 54s;
+}
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 9s linear infinite;
+}
+
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.shine-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.shine-sweep:hover::after {
+  animation: shine 0.9s ease;
+}
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.nav-in {
+  animation: nav-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes grid-drift {
+  to { background-position: 0 56px, 56px 0; }
+}
+.bg-grid-drift {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--gemini-blue) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--gemini-blue) 16%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grid-drift 6s linear infinite;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 25%, transparent 78%);
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+.soft-pulse {
+  animation: soft-pulse 2.2s ease-in-out infinite;
 }
