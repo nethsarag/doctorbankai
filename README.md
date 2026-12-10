@@ -7,13 +7,36 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-9B72CB?style=for-the-badge&logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-D96570?style=for-the-badge&logo=postgresql&logoColor=white)
 
-[The problem](#-the-problem) · [Features](#-what-it-does) · [How it works](#-how-it-works) · [Try it](#-judges-try-this) · [Setup](#-quick-start) · [Team](#-team)
+[The problem](#-the-problem) · [Why us](#-why-were-different) · [Features](#-what-it-does) · [How it works](#-how-it-works) · [Try it](#-judges-try-this) · [Setup](#-quick-start) · [Team](#-team)
 
 </div>
 
 ## 🎯 The problem
 
 Bank loan forms are long, banking terms are intimidating, and comparing offers takes time. **Doctor Bank AI** is a Gemini-powered banking assistant for Sri Lanka that helps people understand, compare and prepare before they visit a bank.
+
+## 🏆 Why we're different
+
+> [!IMPORTANT]
+> **Our AI is grounded in our own curated Sri Lankan bank database**, not only in what a general model remembers.
+
+```mermaid
+flowchart LR
+    D[("🇱🇰 Our curated<br/>bank rate database")] --> T["Function calling<br/>and prompt context"]
+    T --> G["✨ Gemini agents"]
+    G --> A["Answer based on<br/>our data"]
+    style D fill:#4285F4,color:#fff
+    style G fill:#9B72CB,color:#fff
+    style A fill:#D96570,color:#fff
+```
+
+| | A general chatbot on its own | Doctor Bank AI |
+|---|---|---|
+| **Bank data** | Model memory or open web | A dataset our team controls, covering 9 Sri Lankan banks |
+| **Updates** | Depends on the model or search | Edit one JSON file and redeploy, no retraining |
+| **Calculations** | Often worked out in free text | EMI and affordability computed in code |
+| **Loan forms** | General guidance | Interview, field mapping and a filled PDF |
+| **Sensitive data** | Depends on the user | Instructed not to ask for NIC, account or card numbers |
 
 ## ✨ What it does
 
@@ -26,7 +49,7 @@ Bank loan forms are long, banking terms are intimidating, and comparing offers t
 | 🎓 | **Academy and dashboard** | Built-in guides and a personal dashboard |
 
 > [!NOTE]
-> The bundled bank rates are **sample data** for demonstration, not live or official rates.
+> Rates were compiled on **10 December 2026**, mainly from the third-party comparison site anybanq.lk. Loan figures are advertised starting rates. Confirm with the bank before deciding.
 
 ## 🧠 How it works
 
