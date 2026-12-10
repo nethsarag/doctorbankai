@@ -59,10 +59,9 @@ The assistant is instructed never to ask for or store NIC, passport, account or 
 
 ## 🧪 Judges, try this
 
-1. Open **Launch Banking Studio** and attach the sample form at [`public/bank_form.pdf`](public/bank_form.pdf).
-2. Ask: *“Compare personal loan rates from BOC and Sampath.”*
-3. Ask: *“I earn LKR 200,000 and pay 30,000 in loans. What can I afford?”*
-4. Open **Gemini Live Voice** and ask a question out loud.
+1. Ask: *“Compare personal loan rates from BOC and Sampath.”*
+2. Ask: *“I earn LKR 200,000 and pay 30,000 in loans. What can I afford?”*
+3. Open **Gemini Live Voice** and ask a question out loud.
 
 ## 🧱 Tech stack
 
