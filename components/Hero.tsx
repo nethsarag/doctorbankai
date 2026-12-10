@@ -148,10 +148,10 @@ export default function Hero() {
           initial={{ y: "100%" }}
           animate={{ y: 0 }}
           exit={{ y: "-120%" }}
-          staggerDuration={0.02}
+          staggerDuration={0.01}
           splitLevelClassName="overflow-hidden pb-0.5"
-          transition={{ type: "spring", damping: 30, stiffness: 400 }}
-          rotationInterval={2800}
+          transition={{ type: "spring", damping: 30, stiffness: 600, mass: 0.6 }}
+          rotationInterval={1500}
           splitBy="characters"
           auto
           loop
